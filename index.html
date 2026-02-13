@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>IRON MAN NUTRITION</title>
+  <meta name="description" content="Гид по спортивному питанию: что делает, кому подходит, сколько и когда принимать. Опрос и калькулятор калорий."/>
+  <style>
+    :root{
+      --bg:#f7f8fb;
+      --surface:#ffffff;
+      --surface2:#fbfcff;
+      --text:#101828;
+      --muted:#5b667a;
+      --border:rgba(16,24,40,.10);
+      --shadow: 0 12px 30px rgba(16,24,40,.08);
+
+      /* accent: modern warm */
+      --red:#ff3b30;
+      --orange:#ff7a18;
+      --yellow:#ffd000;
+      --accent: var(--orange);
+      --accent2:#2e90fa;
+
+      --radius:18px;
+      --radius2:14px;
+
+      --max:1120px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(255,122,24,.16), transparent 55%),
+        radial-gradient(900px 500px at 90% 0%, rgba(46,144,250,.12), transparent 55%),
+        radial-gradient(900px 600px at 50% 115%, rgba(255,208,0,.12), transparent 55%),
+        var(--bg);
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max);margin:0 auto;padding:16px}
+
+    /* top bar */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background:rgba(247,248,251,.82);
+      backdrop-filter: blur(14px);
+      border-bottom:1px solid var(--border);
+    }
+    .topbar .inner{
+      max-width:var(--max); margin:0 auto;
+      padding:12px 16px;
+      display:flex; gap:12px; align-items:center; justify-content:space-between;
+    }
+    .brand{display:flex; gap:10px; align-items:center; font-weight:900; letter-spacing:.3px; cursor:pointer}
+    .logo{
+      width:36px;height:36px;border-radius:14px;
+      display:grid;place-items:center;
+      background: linear-gradient(135deg, rgba(255,59,48,.18), rgba(255,122,24,.16), rgba(255,208,0,.18));
+      border:1px solid var(--border);
+    }
+    .pill{
+      font-size:12px; color:var(--muted);
+      padding:6px 10px; border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.7);
+      box-shadow: 0 6px 16px rgba(16,24,40,.04);
+      white-space:nowrap;
+    }
+
+    /* desktop nav */
+    .nav{
+      display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .nav button{
+      border:1px solid transparent;
+      background:transparent;
+      color:var(--muted);
+      padding:9px 10px; border-radius:12px;
+      cursor:pointer;
+      font-weight:650;
+    }
+    .nav button:hover{border-color:var(--border);background:rgba(255,255,255,.6);color:var(--text)}
+    .nav button.active{
+      border-color:rgba(255,122,24,.25);
+      background:rgba(255,122,24,.10);
+      color:var(--text);
+    }
+
+    /* sections */
+    .section{display:none}
+    .section.active{display:block}
+
+    /* cards */
+    .card{
+      background:rgba(255,255,255,.86);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .pad{padding:16px}
+    .soft{background:rgba(255,255,255,.72); box-shadow:none}
+    .h1{margin:0;font-size:34px;line-height:1.06;letter-spacing:-.3px}
+    .h2{margin:0;font-size:18px}
+    .p{margin:0;color:var(--muted);line-height:1.55}
+    .small{font-size:12px;color:var(--muted);line-height:1.55}
+    .tag{
+      display:inline-flex;align-items:center;gap:6px;
+      font-size:12px;color:var(--muted);
+      padding:6px 10px;border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.7);
+    }
+    .tag.hot{
+      color:var(--text);
+      border-color: rgba(255,122,24,.28);
+      background: linear-gradient(135deg, rgba(255,59,48,.12), rgba(255,122,24,.12), rgba(255,208,0,.14));
+    }
+
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:10px 14px;border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.8);
+      cursor:pointer;
+      font-weight:750;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{
+      border-color:rgba(255,122,24,.35);
+      background: linear-gradient(135deg, rgba(255,122,24,.18), rgba(255,208,0,.16));
+    }
+    .btn.blue{
+      border-color:rgba(46,144,250,.25);
+      background: rgba(46,144,250,.10);
+    }
+
+    /* layout */
+    .hero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+      padding:16px 0;
+    }
+    @media(max-width:920px){ .hero{grid-template-columns:1fr} .h1{font-size:30px} }
+
+    .grid{display:grid;gap:12px}
+    .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media(max-width:920px){ .g2,.g3{grid-template-columns:1fr} }
+
+    .hr{height:1px;background:var(--border);margin:12px 0}
+
+    /* form */
+    label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+    input,select,textarea{
+      width:100%;
+      padding:11px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.9);
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:110px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:720px){ .row{grid-template-columns:1fr} }
+
+    /* supplements list */
+    .toolbar{
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+    }
+    .toolbar > *{flex:1}
+    .suppGrid{
+      display:grid;gap:12px;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      margin-top:12px;
+    }
+    @media(max-width:920px){ .suppGrid{grid-template-columns:1fr} }
+
+    .supp{
+      padding:14px;
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.85);
+    }
+    .suppTop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+    .suppTitle{font-weight:900;letter-spacing:-.1px;margin:8px 0 6px}
+    .list{margin:6px 0 0 18px;color:var(--muted);font-size:12px;line-height:1.6}
+    .k{font-weight:800;color:var(--text)}
+    .hint{padding:10px;border-radius:16px;border:1px dashed rgba(16,24,40,.16);background:rgba(255,255,255,.7)}
+
+    /* mobile bottom nav */
+    .bottomNav{
+      position:fixed; left:0; right:0; bottom:0;
+      background:rgba(255,255,255,.82);
+      border-top:1px solid var(--border);
+      backdrop-filter: blur(14px);
+      padding:10px 10px calc(10px + env(safe-area-inset-bottom));
+      display:none;
+      z-index:60;
+    }
+    .bottomNav .bar{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:8px;
+      max-width:var(--max);
+      margin:0 auto;
+    }
+    .bbtn{
+      border:1px solid transparent;
+      background:rgba(255,255,255,.8);
+      border-radius:14px;
+      padding:10px 8px;
+      font-size:11px;
+      color:var(--muted);
+      font-weight:750;
+      cursor:pointer;
+      display:grid; place-items:center;
+      gap:4px;
+    }
+    .bbtn.active{
+      border-color:rgba(255,122,24,.25);
+      background:rgba(255,122,24,.10);
+      color:var(--text);
+    }
+    @media(max-width:920px){
+      .nav{display:none;}
+      .bottomNav{display:block;}
+      .wrap{padding-bottom:90px;} /* space for bottom nav */
+    }
+
+    .footer{padding:18px 0;color:var(--muted);font-size:12px}
+
+    /* small helpers */
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+  </style>
+</head>
+
+<body>
+  <!-- top -->
+  <div class="topbar">
+    <div class="inner">
+      <div class="brand" onclick="go('home')">
+        <div class="logo">🦾</div>
+        <div>
+          <div>IRON MAN NUTRITION</div>
+          <div class="pill">светлый гид • спортпит • калории</div>
+        </div>
+      </div>
+
+      <div class="nav" id="nav">
+        <button data-to="home" class="active">Главная</button>
+        <button data-to="guide">Спортпит</button>
+        <button data-to="quiz">Опрос</button>
+        <button data-to="calories">Калории</button>
+        <button data-to="about">О нас</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- HOME -->
+    <section id="home" class="section active">
+      <div class="hero">
+        <div class="card pad">
+          <span class="tag hot">🔥 Лёгкий и понятный гид</span>
+          <h1 class="h1" style="margin-top:10px">Что пить, зачем и сколько — без мифов</h1>
+          <p class="p" style="margin-top:10px">
+            Здесь нет корзины и “магазина”. Только полезная информация: действие добавок,
+            дозировки, когда принимать и кому не стоит.
+          </p>
+
+          <div class="btns">
+            <button class="btn primary" onclick="go('guide')">📚 Открыть гид по спортпиту</button>
+            <button class="btn blue" onclick="go('quiz')">🧠 Пройти мини-опрос</button>
+            <button class="btn" onclick="go('calories')">🔥 Калькулятор калорий</button>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="grid g3">
+            <div class="card soft pad">
+              <div class="h2">Протеины</div>
+              <p class="p">Whey / Isolate / Casein / Plant — кому что подходит.</p>
+            </div>
+            <div class="card soft pad">
+              <div class="h2">База</div>
+              <p class="p">Креатин + омега-3 + электролиты (по ситуации).</p>
+            </div>
+            <div class="card soft pad">
+              <div class="h2">Умный подход</div>
+              <p class="p">Цель + калории + режим → потом добавки.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card pad">
+          <div class="h2">Быстрый поиск</div>
+          <p class="p" style="margin-top:6px">Найди добавку по названию.</p>
+
+          <div style="margin-top:10px">
+            <label>Поиск по гиду</label>
+            <input id="quickSearch" placeholder="креатин, изолят, омега-3..." oninput="syncSearchToGuide()"/>
+          </div>
+
+          <div class="hr"></div>
+          <div class="hint small">
+            ⚠️ Информация образовательная. При заболеваниях, беременности, приёме лекарств — консультация врача.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- GUIDE -->
+    <section id="guide" class="section">
+      <div class="card pad">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+          <div>
+            <div class="h2">Гид по спортивному питанию</div>
+            <p class="p" style="margin-top:6px">Что делает • кому подходит • сколько и когда • осторожно</p>
+          </div>
+          <span class="pill" id="guidePill">показано: все</span>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="toolbar">
+          <div>
+            <label>Категория</label>
+            <select id="fCat" onchange="renderGuide()">
+              <option value="all">Все</option>
+              <option value="protein">Протеины</option>
+              <option value="base">База</option>
+              <option value="performance">Производительность</option>
+              <option value="health">Здоровье</option>
+            </select>
+          </div>
+          <div>
+            <label>Цель</label>
+            <select id="fGoal" onchange="renderGuide()">
+              <option value="any">Любая</option>
+              <option value="mass">Набор</option>
+              <option value="cut">Похудение</option>
+              <option value="maintain">Поддержка</option>
+            </select>
+          </div>
+          <div>
+            <label>Поиск</label>
+            <input id="fQ" placeholder="например: казеин, кофеин, электролиты" oninput="renderGuide()"/>
+          </div>
+        </div>
+
+        <div id="guideList" class="suppGrid"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="section">
+      <div class="card pad">
+        <div class="h2">Мини-опрос: что тебе подходит</div>
+        <p class="p" style="margin-top:6px">Результат сохранится в браузере.</p>
+
+        <div class="hr"></div>
+
+        <div class="row">
+          <div>
+            <label>Уровень</label>
+            <select id="qLevel">
+              <option value="новичок">Новичок</option>
+              <option value="любитель">Любитель</option>
+              <option value="профи">Профи</option>
+            </select>
+          </div>
+          <div>
+            <label>Цель</label>
+            <select id="qGoal">
+              <option value="mass">Набор</option>
+              <option value="cut">Похудение</option>
+              <option value="maintain">Поддержка</option>
+            </select>
+          </div>
+          <div>
+            <label>Тренировок в неделю</label>
+            <select id="qTrain">
+              <option value="0-1">0–1</option>
+              <option value="2-3">2–3</option>
+              <option value="4-5">4–5</option>
+              <option value="6+">6+</option>
+            </select>
+          </div>
+          <div>
+            <label>Лактоза</label>
+            <select id="qLactose">
+              <option value="no">Нормально</option>
+              <option value="yes">Плохо переношу</option>
+              <option value="unknown">Не знаю</option>
+            </select>
+          </div>
+          <div>
+            <label>Чувствительный ЖКТ?</label>
+            <select id="qGut">
+              <option value="no">Нет</option>
+              <option value="yes">Да</option>
+            </select>
+          </div>
+          <div>
+            <label>Белка не добираешь?</label>
+            <select id="qGap">
+              <option value="rare">Редко</option>
+              <option value="sometimes">Иногда</option>
+              <option value="often">Часто</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btns">
+          <button class="btn primary" onclick="runQuiz()">Получить рекомендации</button>
+          <button class="btn" onclick="resetQuiz()">Сброс</button>
+          <button class="btn blue" onclick="go('guide')">Открыть гид</button>
+        </div>
+
+        <div class="hr"></div>
+        <div class="card soft pad" id="quizOut">
+          <p class="p">Заполни опрос и нажми “Получить рекомендации”.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALORIES -->
+    <section id="calories" class="section">
+      <div class="card pad">
+        <div class="h2">Калькулятор калорий</div>
+        <p class="p" style="margin-top:6px">Mifflin–St Jeor + активность. Макросы — ориентир.</p>
+
+        <div class="hr"></div>
+
+        <div class="row">
+          <div>
+            <label>Пол</label>
+            <select id="cSex">
+              <option value="female">Женский</option>
+              <option value="male">Мужской</option>
+            </select>
+          </div>
+          <div>
+            <label>Возраст</label>
+            <input id="cAge" type="number" min="10" max="90" value="25"/>
+          </div>
+          <div>
+            <label>Рост (см)</label>
+            <input id="cH" type="number" min="120" max="230" value="170"/>
+          </div>
+          <div>
+            <label>Вес (кг)</label>
+            <input id="cW" type="number" min="35" max="250" value="65"/>
+          </div>
+          <div>
+            <label>Активность</label>
+            <select id="cAct">
+              <option value="1.2">Сидячий (1.2)</option>
+              <option value="1.375">Лёгкая (1.375)</option>
+              <option value="1.55" selected>Умеренная (1.55)</option>
+              <option value="1.725">Высокая (1.725)</option>
+              <option value="1.9">Очень высокая (1.9)</option>
+            </select>
+          </div>
+          <div>
+            <label>Цель</label>
+            <select id="cGoal">
+              <option value="cut">Похудение</option>
+              <option value="maintain" selected>Поддержка</option>
+              <option value="mass">Набор</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btns">
+          <button class="btn primary" onclick="calcCalories()">Рассчитать</button>
+          <button class="btn" onclick="loadLastCalories()">Загрузить последнее</button>
+        </div>
+
+        <div class="hr"></div>
+        <div class="card soft pad" id="calOut">
+          <p class="p">Введи данные и нажми “Рассчитать”.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="card pad">
+        <div class="h2">О нас</div>
+        <p class="p" style="margin-top:6px">
+          IRON MAN NUTRITION — гид по добавкам и питанию: ясно, современно и по делу.
+        </p>
+
+        <div class="hr"></div>
+
+        <div class="grid g3">
+          <div class="card soft pad">
+            <div class="tag hot">WhatsApp</div>
+            <div style="margin-top:10px;font-weight:900" class="mono">+7 928 018 28 00</div>
+            <div class="btns">
+              <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/79280182800">Открыть чат</a>
+              <button class="btn" onclick="copyText('+79280182800')">Скопировать</button>
+            </div>
+          </div>
+
+          <div class="card soft pad">
+            <div class="tag hot">Instagram</div>
+            <div style="margin-top:10px;font-weight:900" class="mono">adam_tunkaev_</div>
+            <div class="btns">
+              <a class="btn primary" target="_blank" rel="noopener" href="https://www.instagram.com/adam_tunkaev_/">Открыть</a>
+              <button class="btn" onclick="copyText('adam_tunkaev_')">Скопировать</button>
+            </div>
+          </div>
+
+          <div class="card soft pad">
+            <div class="tag hot">Telegram</div>
+            <div style="margin-top:10px;font-weight:900" class="mono">@Adam_sport_foods</div>
+            <div class="btns">
+              <a class="btn primary" target="_blank" rel="noopener" href="https://t.me/Adam_sport_foods">Открыть</a>
+              <button class="btn" onclick="copyText('@Adam_sport_foods')">Скопировать</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+        <div class="hint small">
+          Хочешь — добавим “страницы” по каждой добавке (URL #creatine), и блок “вопрос-ответ” как мини-блог.
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      © IRON MAN NUTRITION — светлый адаптивный гид на HTML/CSS/JS (одним файлом).
+    </div>
+  </div>
+
+  <!-- mobile bottom nav -->
+  <div class="bottomNav">
+    <div class="bar" id="mnav">
+      <button class="bbtn active" data-to="home" onclick="go('home')">🏠<span>Главная</span></button>
+      <button class="bbtn" data-to="guide" onclick="go('guide')">📚<span>Гид</span></button>
+      <button class="bbtn" data-to="quiz" onclick="go('quiz')">🧠<span>Опрос</span></button>
+      <button class="bbtn" data-to="calories" onclick="go('calories')">🔥<span>Калории</span></button>
+      <button class="bbtn" data-to="about" onclick="go('about')">📞<span>О нас</span></button>
+    </div>
+  </div>
+
+  <script>
+    // ======================
+    // DATA: guide entries
+    // ======================
+    const SUPPS = [
+      // PROTEINS
+      {
+        id:"whey", cat:"protein", goals:["mass","maintain","cut"],
+        title:"Сывороточный протеин (Whey)",
+        what:"Удобный способ добрать белок. Помогает восстановлению и росту мышц, если белка не хватает в рационе.",
+        dose:"Обычно 1 порция = 20–30 г белка. 1 раз/день по необходимости (иногда 2).",
+        timing:"После тренировки или в любое время, когда не добираешь белок.",
+        who:"Новички/любители/профи. Особенно когда мало белка в еде.",
+        caution:["Непереносимость лактозы → смотри изолят/безлактозный","При болезнях почек — только с врачом"]
+      },
+      {
+        id:"isolate", cat:"protein", goals:["cut","maintain","mass"],
+        title:"Изолят сывороточного (Whey Isolate)",
+        what:"Более “чистый” протеин: чаще меньше жиров/углеводов. Удобен на сушке и при проблемах с лактозой.",
+        dose:"Порция по этикетке (обычно 25–30 г порошка). 1–2 раза/день по необходимости.",
+        timing:"После тренировки/утром/между едой.",
+        who:"Похудение/контроль калорий, чувствительность к лактозе.",
+        caution:["Дороже","Смотри состав (подсластители/загустители)"]
+      },
+      {
+        id:"casein", cat:"protein", goals:["cut","maintain","mass"],
+        title:"Казеин (Casein)",
+        what:"Медленный белок. Дольше насыщает, может помогать контролировать голод.",
+        dose:"Обычно 1 порция в день при необходимости.",
+        timing:"Чаще на ночь или при большом перерыве в еде.",
+        who:"Тем, кто голодает вечером/ночью или хочет “длинный” белок.",
+        caution:["Может быть тяжеловат для ЖКТ","Аллергия на молочный белок — нельзя"]
+      },
+      {
+        id:"plant", cat:"protein", goals:["mass","maintain","cut"],
+        title:"Растительный протеин (горох/рис/смеси)",
+        what:"Альтернатива молочным. Смеси обычно лучше по аминокислотам.",
+        dose:"1 порция по необходимости (ориентируйся на 20–30 г белка).",
+        timing:"В любое время; после тренировки тоже ок.",
+        who:"Веганы/не переносишь молочку/хочешь разнообразия.",
+        caution:["Вкус/текстура могут отличаться","Лучше смеси, чем один источник"]
+      },
+
+      // BASE
+      {
+        id:"creatine", cat:"base", goals:["mass","maintain","cut"],
+        title:"Креатин моногидрат",
+        what:"Одна из самых доказательных добавок для силы и объёма работы на тренировке.",
+        dose:"3–5 г ежедневно. Без “загрузки” — просто регулярно.",
+        timing:"В любое время дня. Главное — каждый день.",
+        who:"Силовые/смешанные тренировки. Новичкам тоже подходит.",
+        caution:["Пей воду","Если заболевания почек — только с врачом"]
+      },
+      {
+        id:"electrolytes", cat:"base", goals:["mass","maintain","cut"],
+        title:"Электролиты (натрий/калий/магний)",
+        what:"Помогают гидратации при жаре, длительном кардио и сильном потоотделении.",
+        dose:"По инструкции. Смотри содержание натрия/сахара.",
+        timing:"Во время или после тренировки (особенно летом).",
+        who:"Бег/кардио/жара/сауна/очень потеешь.",
+        caution:["Следи за сахаром","При гипертонии — осторожно"]
+      },
+
+      // PERFORMANCE
+      {
+        id:"caffeine", cat:"performance", goals:["mass","maintain","cut"],
+        title:"Кофеин / предтрен",
+        what:"Повышает бодрость и фокус, может улучшать интенсивность тренировки.",
+        dose:"Начни с малой дозы. Не пей поздно, чтобы не ломать сон.",
+        timing:"За 30–45 минут до тренировки.",
+        who:"Когда нужен фокус/энергия.",
+        caution:["Привыкание — делай перерывы","Тревожность/давление — осторожно"]
+      },
+      {
+        id:"eaa", cat:"performance", goals:["mass","maintain","cut"],
+        title:"EAA (незаменимые аминокислоты)",
+        what:"Могут быть полезны, если сложно добрать белок или тренировки длинные без еды.",
+        dose:"По инструкции. Часто 1 порция в тренировочные дни.",
+        timing:"Во время или сразу после тренировки, если нет возможности поесть.",
+        who:"При низком белке/длинных тренировках.",
+        caution:["Если белка хватает — часто не нужно","Маркетинга много — оцени бюджет"]
+      },
+
+      // HEALTH
+      {
+        id:"omega3", cat:"health", goals:["mass","maintain","cut"],
+        title:"Омега-3 (EPA/DHA)",
+        what:"Поддержка здоровья и восстановления. Особенно если мало рыбы в рационе.",
+        dose:"Смотри дозу EPA+DHA на порцию (важнее, чем “мг рыбьего жира”).",
+        timing:"С едой (часто так комфортнее для ЖКТ).",
+        who:"Тем, кто редко ест жирную рыбу.",
+        caution:["Качество важно","Антикоагулянты/операции — согласовать с врачом"]
+      },
+      {
+        id:"vitd", cat:"health", goals:["mass","maintain","cut"],
+        title:"Витамин D",
+        what:"Полезен при дефиците (часто зимой). Лучше ориентироваться на анализы.",
+        dose:"Подбирается по анализам. Не “лить” бесконтрольно.",
+        timing:"С едой. Курсами по назначению.",
+        who:"Если дефицит или мало солнца.",
+        caution:["Передозировка возможна","Лучше после анализа"]
+      },
+      {
+        id:"magnesium", cat:"health", goals:["mass","maintain","cut"],
+        title:"Магний (глицинат/цитрат)",
+        what:"Может помогать с расслаблением и сном (не всегда причина проблем — магний).",
+        dose:"По инструкции. Некоторые формы могут слабить.",
+        timing:"Часто вечером.",
+        who:"При стрессе/судорогах/плохом сне (по ситуации).",
+        caution:["Некоторые формы слабят","Не заменяет сон и режим"]
+      }
+    ];
+
+    const CAT_LABEL = {
+      all:"Все",
+      protein:"Протеины",
+      base:"База",
+      performance:"Производительность",
+      health:"Здоровье"
+    };
+    const GOAL_LABEL = { any:"Любая", mass:"Набор", cut:"Похудение", maintain:"Поддержка" };
+
+    // ======================
+    // NAV + state
+    // ======================
+    function go(id){
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      const el = document.getElementById(id);
+      if(el) el.classList.add("active");
+
+      document.querySelectorAll("#nav button").forEach(b=>{
+        b.classList.toggle("active", b.dataset.to === id);
+      });
+      document.querySelectorAll("#mnav .bbtn").forEach(b=>{
+        b.classList.toggle("active", b.dataset.to === id);
+      });
+
+      if(id==="guide") renderGuide();
+      if(id==="quiz") hydrateQuiz();
+      if(id==="calories") hydrateCalories();
+
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    document.getElementById("nav").addEventListener("click", (e)=>{
+      const btn = e.target.closest("button[data-to]");
+      if(!btn) return;
+      go(btn.dataset.to);
+    });
+
+    // ======================
+    // GUIDE
+    // ======================
+    function syncSearchToGuide(){
+      const q = document.getElementById("quickSearch").value || "";
+      document.getElementById("fQ").value = q;
+      go("guide");
+      renderGuide();
+    }
+
+    function renderGuide(){
+      const cat = document.getElementById("fCat").value;
+      const goal = document.getElementById("fGoal").value;
+      const q = (document.getElementById("fQ").value || "").trim().toLowerCase();
+
+      const items = SUPPS
+        .filter(x => cat==="all" ? true : x.cat===cat)
+        .filter(x => goal==="any" ? true : x.goals.includes(goal))
+        .filter(x => !q || (x.title + " " + x.what + " " + x.who).toLowerCase().includes(q));
+
+      document.getElementById("guidePill").textContent =
+        `показано: ${CAT_LABEL[cat]} • цель: ${GOAL_LABEL[goal]} • ${items.length}`;
+
+      const list = document.getElementById("guideList");
+      list.innerHTML = items.map(x => `
+        <article class="supp" id="${x.id}">
+          <div class="suppTop">
+            <div>
+              <span class="tag hot">${CAT_LABEL[x.cat]}</span>
+              <div class="suppTitle">${escapeHtml(x.title)}</div>
+            </div>
+            <span class="tag">${x.goals.map(g=>GOAL_LABEL[g]).join(" • ")}</span>
+          </div>
+
+          <div class="hr"></div>
+
+          <p class="p"><span class="k">Что делает:</span> ${escapeHtml(x.what)}</p>
+          <p class="p" style="margin-top:8px"><span class="k">Кому:</span> ${escapeHtml(x.who)}</p>
+
+          <div class="hr"></div>
+
+          <div class="grid g2">
+            <div class="card soft pad">
+              <div class="small"><b>Сколько</b></div>
+              <div class="p">${escapeHtml(x.dose)}</div>
+            </div>
+            <div class="card soft pad">
+              <div class="small"><b>Когда</b></div>
+              <div class="p">${escapeHtml(x.timing)}</div>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="small"><b>Осторожно:</b></div>
+          <ul class="list">
+            ${x.caution.map(c=>`<li>${escapeHtml(c)}</li>`).join("")}
+          </ul>
+
+          <div class="btns">
+            <button class="btn primary" onclick="prefillGuide('${x.id}')">Сохранить в избранное</button>
+            <button class="btn" onclick="copyText('#${x.id}')">Скопировать якорь</button>
+          </div>
+        </article>
+      `).join("");
+
+      if(!items.length){
+        list.innerHTML = `<div class="card soft pad"><p class="p">Ничего не найдено по фильтрам.</p></div>`;
+      }
+    }
+
+    function escapeHtml(s){
+      return String(s)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;");
+    }
+
+    // избранное (просто список id)
+    function prefillGuide(id){
+      const fav = load("imn_fav", []);
+      if(!fav.includes(id)) fav.push(id);
+      save("imn_fav", fav);
+      alert("Сохранено в избранное ✅");
+    }
+
+    // ======================
+    // QUIZ
+    // ======================
+    function getQuizValues(){
+      return {
+        level: document.getElementById("qLevel").value,
+        goal: document.getElementById("qGoal").value,
+        train: document.getElementById("qTrain").value,
+        lactose: document.getElementById("qLactose").value,
+        gut: document.getElementById("qGut").value,
+        gap: document.getElementById("qGap").value
+      };
+    }
+
+    function runQuiz(){
+      const v = getQuizValues();
+      const tips = [];
+      let protein = "Whey (сывороточный)";
+
+      if(v.lactose==="yes") protein = "Isolate или Plant";
+      if(v.goal==="cut") protein = (v.lactose==="yes") ? "Isolate или Plant" : "Isolate";
+
+      tips.push(`Протеин: ${protein} — только если не добираешь белок едой.`);
+      tips.push("Креатин: 3–5 г ежедневно (если есть силовые/микс).");
+      if(v.goal==="cut") tips.push("Похудение: дефицит калорий + высокий белок + сон. Это важнее добавок.");
+      if(v.train==="0-1") tips.push("При 0–1 тренировке: сначала режим и питание, потом добавки.");
+      if(v.gut==="yes") tips.push("Чувствительный ЖКТ: начни с 1/2 порции и простых составов.");
+      if(v.gap==="often") tips.push("Если часто не добираешь белок — 1 порция в день может стабилизировать рацион.");
+
+      const result = { protein, tips, v };
+      save("imn_quiz", result);
+
+      document.getElementById("quizOut").innerHTML = `
+        <span class="tag hot">Рекомендации</span>
+        <div class="hr"></div>
+        <p class="p"><b>Главный выбор по белку:</b> ${escapeHtml(result.protein)}</p>
+        <div class="hr"></div>
+        <div class="small"><b>План:</b></div>
+        <ul class="list">${result.tips.map(t=>`<li>${escapeHtml(t)}</li>`).join("")}</ul>
+        <div class="btns">
+          <button class="btn blue" onclick="go('guide'); jumpTo('${suggestAnchor(v)}')">Открыть в гиде</button>
+          <button class="btn" onclick="go('calories')">Посчитать калории</button>
+        </div>
+      `;
+    }
+
+    function suggestAnchor(v){
+      if(v.goal==="cut" && v.lactose!=="yes") return "isolate";
+      if(v.lactose==="yes") return "plant";
+      return "whey";
+    }
+
+    function hydrateQuiz(){
+      const saved = load("imn_quiz", null);
+      if(!saved){
+        document.getElementById("quizOut").innerHTML = `<p class="p">Заполни опрос и нажми “Получить рекомендации”.</p>`;
+        return;
+      }
+      document.getElementById("quizOut").innerHTML = `
+        <span class="tag hot">Сохранённый результат</span>
+        <div class="hr"></div>
+        <p class="p"><b>Белок:</b> ${escapeHtml(saved.protein)}</p>
+        <div class="hr"></div>
+        <ul class="list">${saved.tips.map(t=>`<li>${escapeHtml(t)}</li>`).join("")}</ul>
+      `;
+    }
+
+    function resetQuiz(){
+      localStorage.removeItem("imn_quiz");
+      hydrateQuiz();
+      alert("Сброшено ✅");
+    }
+
+    function jumpTo(id){
+      // ensure guide rendered
+      renderGuide();
+      setTimeout(()=>{
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+      }, 50);
+    }
+
+    // ======================
+    // CALORIES
+    // ======================
+    function mifflin(sex, w, h, age){
+      const s = (sex==="male") ? 5 : -161;
+      return 10*w + 6.25*h - 5*age + s;
+    }
+    function calcCalories(){
+      const sex = document.getElementById("cSex").value;
+      const age = Number(document.getElementById("cAge").value);
+      const h = Number(document.getElementById("cH").value);
+      const w = Number(document.getElementById("cW").value);
+      const act = Number(document.getElementById("cAct").value);
+      const goal = document.getElementById("cGoal").value;
+
+      if(!age || !h || !w){
+        document.getElementById("calOut").innerHTML = `<p class="p">Заполни данные корректно.</p>`;
+        return;
+      }
+
+      const bmr = mifflin(sex,w,h,age);
+      const tdee = bmr * act;
+      const target = goal==="cut" ? tdee*0.85 : goal==="mass" ? tdee*1.10 : tdee;
+
+      const protein = goal==="cut" ? (2.0*w) : (1.6*w);
+      const fat = 0.9*w;
+      const carbs = Math.max(0, (target - protein*4 - fat*9) / 4);
+
+      const res = {sex,age,h,w,act,goal,bmr,tdee,target,protein,fat,carbs};
+      save("imn_cal", res);
+
+      const goalName = goal==="cut" ? "похудение" : goal==="mass" ? "набор" : "поддержка";
+
+      document.getElementById("calOut").innerHTML = `
+        <span class="tag hot">Результат (${goalName})</span>
+        <div class="hr"></div>
+        <p class="p"><b>Поддержка (TDEE):</b> ${Math.round(tdee)} ккал</p>
+        <p class="p"><b>Целевая калорийность:</b> ${Math.round(target)} ккал</p>
+        <div class="hr"></div>
+        <div class="small"><b>Макросы (ориентир):</b></div>
+        <ul class="list">
+          <li>Белок: ~${Math.round(protein)} г</li>
+          <li>Жиры: ~${Math.round(fat)} г</li>
+          <li>Углеводы: ~${Math.round(carbs)} г</li>
+        </ul>
+        <div class="hr"></div>
+        <div class="small">Совет: держи 10–14 дней и корректируй на ±150–250 ккал по прогрессу.</div>
+      `;
+    }
+
+    function hydrateCalories(){
+      const s = load("imn_cal", null);
+      if(!s){
+        document.getElementById("calOut").innerHTML = `<p class="p">Введи данные и нажми “Рассчитать”.</p>`;
+        return;
+      }
+      document.getElementById("calOut").innerHTML = `
+        <span class="tag hot">Сохранённый расчёт</span>
+        <div class="hr"></div>
+        <p class="p">Последний результат сохранён. Нажми “Рассчитать” чтобы обновить.</p>
+      `;
+    }
+
+    function loadLastCalories(){
+      const s = load("imn_cal", null);
+      if(!s){ alert("Нет сохранённого расчёта."); return; }
+      document.getElementById("cSex").value = s.sex;
+      document.getElementById("cAge").value = s.age;
+      document.getElementById("cH").value = s.h;
+      document.getElementById("cW").value = s.w;
+      document.getElementById("cAct").value = String(s.act);
+      document.getElementById("cGoal").value = s.goal;
+      alert("Загружено ✅");
+    }
+
+    // ======================
+    // storage + misc
+    // ======================
+    function save(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+    function load(key, fallback){
+      try{ const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; }
+      catch{ return fallback; }
+    }
+
+    async function copyText(text){
+      try{ await navigator.clipboard.writeText(text); alert("Скопировано: " + text); }
+      catch{ alert("Не удалось скопировать. Вот: " + text); }
+    }
+
+    // init: render guide once so it is ready
+    renderGuide();
+  </script>
+</body>
+</html>
+
+
